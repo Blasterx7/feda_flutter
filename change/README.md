@@ -8,11 +8,11 @@ Use this template to create your own changelog with [Nuxt UI](https://ui.nuxt.co
 - [Documentation](https://ui.nuxt.com/getting-started/installation/nuxt)
 
 <a href="https://changelog-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/changelog-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/changelog-light.png">
-    <img alt="Nuxt Changelog Template" src="https://ui.nuxt.com/assets/templates/nuxt/changelog-light.png">
-  </picture>
+ <picture>
+ <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/changelog-dark.png">
+ <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/changelog-light.png">
+ <img alt="Nuxt Changelog Template" src="https://ui.nuxt.com/assets/templates/nuxt/changelog-light.png">
+ </picture>
 </a>
 
 ## Quick Start
@@ -32,7 +32,7 @@ To customize the GitHub repository that the changelog fetches releases from, upd
 ```ts [app/app.config.ts]
 // app/app.config.ts
 export default defineAppConfig({
-  repository: 'nuxt/ui' // Change this to your GitHub repository (e.g., 'facebook/react')
+ repository: 'nuxt/ui' // Change this to your GitHub repository (e.g., 'facebook/react')
 })
 ```
 

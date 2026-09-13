@@ -2,7 +2,7 @@
 
 feda_flutter is an open-source Flutter package that provides a client and UI helpers for interacting with the Feda payment API (transactions, customers, payouts, etc.).
 
-📚 **[Documentation](https://feda-flutter.pages.dev/)** • 📝 **[Changelog](https://feda-flutter-changelog.pages.dev/)**
+ **[Documentation](https://feda-flutter.pages.dev/)** • **[Changelog](https://feda-flutter-changelog.pages.dev/)**
 
 This repository contains:
 - `lib/` — package source (models, repositories, UI widgets)
@@ -23,8 +23,8 @@ Then initialize and use the client in your app:
 // 1. Initialize globally (e.g. in main.dart)
 // Recommended for Production (Cloud Proxy):
 FedaFlutter.applyCloudConfig(
-  projectKey: 'pk_...', 
-  cloudUrl: 'https://ashgateway.com'
+ projectKey: 'pk_...', 
+ cloudUrl: 'https://ashgateway.com'
 );
 
 // OR Legacy/Prototyping (Direct API):
@@ -89,14 +89,14 @@ bootstrap integration in real apps.
 ## Features
 
 - Typed repositories: `TransactionsRepository`, `CustomersRepository`,
-  `PayoutsRepository` with ApiResponse<T> results and robust JSON parsing.
+ `PayoutsRepository` with ApiResponse<T> results and robust JSON parsing.
 - **One-line payment integration**: A simplified `PayWidget` that handles the entire flow (creation + UI) with minimal code.
 - **Cross-platform support**: Works seamlessly on Mobile (Android/iOS via WebView) and Web/Desktop (via secure browser redirect with automatic status polling).
 - Example apps: a Flutter e‑commerce example and a Dart Frog backend example
-  (see `example/`).
+ (see `example/`).
 - Null-safety and modern Dart patterns; small, dependency-light core.
 - Test helpers and a `FakeDioService` pattern to make unit testing repositories
-  straightforward.
+ straightforward.
 
 ## Getting started
 
@@ -110,8 +110,8 @@ Quick start:
 
 ```yaml
 dependencies:
-  feda_flutter:
-    path: ../feda_flutter
+ feda_flutter:
+ path: ../feda_flutter
 ```
 
 2. Initialize the client early in your app (e.g. in `main`):
@@ -128,7 +128,7 @@ final res = await FedaFlutter.instance.transactions.createTransaction(payload);
 
 See `example/` for full runnable demos.
 
-## 🚀 Migration & Security
+## Migration & Security
 
 The `feda_flutter` SDK is evolving towards a more secure, backend-first architecture. 
 
@@ -145,8 +145,8 @@ This mode ensures your secret API keys never leave your server.
 
 ```dart
 FedaFlutter.applyCloudConfig(
-  projectKey: 'your_public_project_key',
-  cloudUrl: 'https://ashgateway.com',
+ projectKey: 'your_public_project_key',
+ cloudUrl: 'https://ashgateway.com',
 );
 ```
 
@@ -155,8 +155,8 @@ Use this only for internal apps or quick prototypes.
 
 ```dart
 FedaFlutter.applyConfig(
-  apiKey: 'sk_sandbox_...',
-  environment: ApiEnvironment.sandbox,
+ apiKey: 'sk_sandbox_...',
+ environment: ApiEnvironment.sandbox,
 );
 ```
 
@@ -169,37 +169,37 @@ The `example/` app demonstrates common usage patterns.
 // 2) Read lists or single resources using the singleton instance
 final customersRes = await FedaFlutter.instance.customers.getCustomers();
 if (customersRes.isSuccessful) {
-  print('Customers: ${customersRes.data}');
+ print('Customers: ${customersRes.data}');
 }
 
 final txRes = await FedaFlutter.instance.transactions.getTransaction(373318);
 if (txRes.isSuccessful) {
-  print('Transaction: ${txRes.data}');
+ print('Transaction: ${txRes.data}');
 }
 
 // 3) Create a transaction (using DTO helpers)
 final payload = TransactionCreate(
-  description: 'Demo transaction',
-  amount: 2000,
-  currency: CurrencyIso(iso: 'XOF'),
-  callbackUrl: 'https://example.com/callback',
-  customMetadata: {'order_id': '12345'},
-  // Pass an existing customer by id
-  customer: {'id': '70635'},
+ description: 'Demo transaction',
+ amount: 2000,
+ currency: CurrencyIso(iso: 'XOF'),
+ callbackUrl: 'https://example.com/callback',
+ customMetadata: {'order_id': '12345'},
+ // Pass an existing customer by id
+ customer: {'id': '70635'},
 );
 
 final createRes = await FedaFlutter.instance.transactions.createTransaction(payload);
 if (createRes.isSuccessful) {
-  final created = createRes.data;
-  print('Created tx: ${created?.id}');
+ final created = createRes.data;
+ print('Created tx: ${created?.id}');
 }
 
 // 4) Request a token for a transaction and use it in your UI
 final tokenRes = await FedaFlutter.instance.transactions.getTransactionToken(created!.id);
 if (tokenRes.isSuccessful) {
-  // tokenRes.data may contain different shapes depending on the API; the
-  // examples use a token URL that can be opened in a WebView.
-  print('Token payload: ${tokenRes.data}');
+ // tokenRes.data may contain different shapes depending on the API; the
+ // examples use a token URL that can be opened in a WebView.
+ print('Token payload: ${tokenRes.data}');
 }
 
 // 5) Navigate to the example payment page (the example app provides a
@@ -210,29 +210,29 @@ Navigator.of(context).push(MaterialPageRoute(builder: (_) => Payment()));
 
 Notes:
 - The example app shows many helper widgets (transaction card, list view,
-  customer form) and provides UI buttons to call the repository methods — see
-  `example/lib/main.dart` for a complete reference.
+ customer form) and provides UI buttons to call the repository methods — see
+ `example/lib/main.dart` for a complete reference.
 - For production, avoid embedding secret keys in the client binary — use the
-  token-exchange pattern described in `ROADMAP.md` and `SECURITY.md`.
+ token-exchange pattern described in `ROADMAP.md` and `SECURITY.md`.
 
 ## Additional information
 
 - Issues & contributions: open issues and PRs on this repository. See
-  `CONTRIBUTING.md` for contribution guidelines, commit message format and the
-  PR checklist.
+ `CONTRIBUTING.md` for contribution guidelines, commit message format and the
+ PR checklist.
 - Security: do not commit secret API keys. See `SECURITY.md` and the token
-  exchange example in `example/dart_frog_api/` for a recommended approach.
+ exchange example in `example/dart_frog_api/` for a recommended approach.
 - License: AGPLv3 for open-source use; commercial licensing available — contact
-  contact@georges-ayeni.com for details.
+ contact@georges-ayeni.com for details.
 
 ## Branch
 
-main        → Version stable (publiée sur pub.dev)
-develop     → Travail en cours (intégration)
-feature/*   → Chaque nouvelle fonctionnalité
-fix/*       → Bugs et patchs
-release/*   → Préparation d’une nouvelle version stable
-docs/*      → Documentation
+main → Version stable (publiée sur pub.dev)
+develop → Travail en cours (intégration)
+feature/* → Chaque nouvelle fonctionnalité
+fix/* → Bugs et patchs
+release/* → Préparation d’une nouvelle version stable
+docs/* → Documentation
 
 ## Commit writing
 
@@ -282,14 +282,14 @@ fallback and improve logging to ease debugging.
 Best practices:
 - Use the imperative mood for the summary (e.g. "add", "fix", "update").
 - Keep the summary short and focused; add a body when the change needs
-  explanation (motivation, alternatives considered).
+ explanation (motivation, alternatives considered).
 - Reference related issues in the footer (e.g. `Closes #123`) and include
-  `BREAKING CHANGE:` in the footer when a change is not backward-compatible.
+ `BREAKING CHANGE:` in the footer when a change is not backward-compatible.
 - Use a scope when useful (e.g. `transactions`, `pay_widget`, `payouts`).
 - Group related changes in a single commit; avoid mixing refactors and
-  functional fixes in the same commit.
+ functional fixes in the same commit.
 - Clean history before merging to `develop`/`main` if necessary (interactive
-  rebase or squash) to keep a readable history.
+ rebase or squash) to keep a readable history.
 
 Recommended tooling:
 - `commitlint` + `husky` to enforce commit message format.
@@ -297,10 +297,10 @@ Recommended tooling:
 
 Merge policy:
 - One PR should address a single logical change (do not mix multiple features
-  in the same PR).
+ in the same PR).
 - Request at least one reviewer; include a short description and testing steps.
 - Merge strategy: use squash & merge for a clean history or regular merge if
-  you prefer to preserve all commits.
+ you prefer to preserve all commits.
 
 
 
@@ -352,7 +352,7 @@ Bonnes pratiques :
 - Utiliser l'impératif pour le sujet (ex: "add", "fix", "update").
 - Sujet court et précis, corps explicatif si nécessaire (motivation, alternatives rejetées).
 - Inclure dans le footer les références liées (ex: `Closes #123`) et les breaking changes :
-  `BREAKING CHANGE: description...`.
+ `BREAKING CHANGE: description...`.
 - Préciser le scope quand c'est utile (ex: `transactions`, `pay_widget`, `payouts`).
 - Grouper les changements cohérents dans un même commit; évitez les commits mêlant refactorings et fixes fonctionnels.
 - Avant de fusionner dans `develop`/`main`, nettoyer l'historique si nécessaire (rebase interactif, squash) pour une histoire lisible.

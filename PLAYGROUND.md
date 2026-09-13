@@ -12,14 +12,14 @@ Prerequisites
 import 'package:feda_flutter/feda_flutter.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  
-  FedaFlutter.applyConfig(
-    apiKey: 'sk_sandbox_xxx',
-    environment: ApiEnvironment.sandbox,
-  );
-  
-  runApp(MyApp());
+ WidgetsFlutterBinding.ensureInitialized();
+ 
+ FedaFlutter.applyConfig(
+ apiKey: 'sk_sandbox_xxx',
+ environment: ApiEnvironment.sandbox,
+ );
+ 
+ runApp(MyApp());
 }
 ```
 
@@ -27,18 +27,18 @@ void main() async {
 
 ```dart
 final payload = TransactionCreate(
-  description: 'Demo transaction',
-  amount: 2000,
-  currency: CurrencyIso(iso: 'XOF'),
-  callbackUrl: 'https://example.com/callback',
-  customMetadata: {'order_id': '12345'},
-  customer: {'id': '70635'},
+ description: 'Demo transaction',
+ amount: 2000,
+ currency: CurrencyIso(iso: 'XOF'),
+ callbackUrl: 'https://example.com/callback',
+ customMetadata: {'order_id': '12345'},
+ customer: {'id': '70635'},
 );
 
 final res = await FedaFlutter.instance.transactions.createTransaction(payload);
 if (res.data != null) {
-  final tx = res.data!;
-  print('Created tx id=${tx.id} payment_url=${tx.paymentUrl}');
+ final tx = res.data!;
+ print('Created tx id=${tx.id} payment_url=${tx.paymentUrl}');
 }
 ```
 
@@ -49,9 +49,9 @@ if (res.data != null) {
 final createRes = await FedaFlutter.instance.transactions.createTransaction(payload);
 final txId = createRes.data?.id;
 if (txId != null) {
-  final tokenRes = await FedaFlutter.instance.transactions.getTransactionToken(txId);
-  final tokenUrl = tokenRes.data?.url;
-  // Validate and open in WebView
+ final tokenRes = await FedaFlutter.instance.transactions.getTransactionToken(txId);
+ final tokenUrl = tokenRes.data?.url;
+ // Validate and open in WebView
 }
 ```
 
@@ -64,20 +64,20 @@ payment session. Example (pseudo Dart Frog handler):
 ```dart
 // POST /session
 Future<Response> createSession(RequestContext ctx) async {
-  final body = await ctx.request.json();
-  // Validate request (amount, customer id, etc.)
-  final res = await http.post(Uri.parse('https://api.feda.example/v1/transactions'),
-    headers: {'Authorization': 'Bearer SK_LONG_LIVED'},
-    body: jsonEncode(body),
-  );
-  final tx = jsonDecode(await res.transform(utf8.decoder).join());
-  // Call token endpoint server-side using long-lived key
-  final tokenRes = await http.get(Uri.parse('https://api.feda.example/v1/transactions/${tx['id']}/token'),
-    headers: {'Authorization': 'Bearer SK_LONG_LIVED'},
-  );
-  final token = jsonDecode(await tokenRes.transform(utf8.decoder).join());
-  // Return only the short-lived token/url to the client
-  return Response.json({'token_url': token['url']});
+ final body = await ctx.request.json();
+ // Validate request (amount, customer id, etc.)
+ final res = await http.post(Uri.parse('https://api.feda.example/v1/transactions'),
+ headers: {'Authorization': 'Bearer SK_LONG_LIVED'},
+ body: jsonEncode(body),
+ );
+ final tx = jsonDecode(await res.transform(utf8.decoder).join());
+ // Call token endpoint server-side using long-lived key
+ final tokenRes = await http.get(Uri.parse('https://api.feda.example/v1/transactions/${tx['id']}/token'),
+ headers: {'Authorization': 'Bearer SK_LONG_LIVED'},
+ );
+ final token = jsonDecode(await tokenRes.transform(utf8.decoder).join());
+ // Return only the short-lived token/url to the client
+ return Response.json({'token_url': token['url']});
 }
 ```
 
@@ -93,15 +93,15 @@ client binaries. See `example/dart_frog_api/` for a ready-to-run sample.
 
 ```dart
 final payout = PayoutCreate(
-  amount: 1500,
-  currency: CurrencyIso(iso: 'XOF'),
-  customer: CustomerCreate(
-    firstname: 'Jane',
-    lastname: 'Doe',
-    email: 'jane@example.com',
-    phoneNumber: PhoneNumber(number: '221771234567', country: 'SN'),
-  ),
-  mode: 'moov',
+ amount: 1500,
+ currency: CurrencyIso(iso: 'XOF'),
+ customer: CustomerCreate(
+ firstname: 'Jane',
+ lastname: 'Doe',
+ email: 'jane@example.com',
+ phoneNumber: PhoneNumber(number: '221771234567', country: 'SN'),
+ ),
+ mode: 'moov',
 );
 
 final payoutRes = await FedaFlutter.instance.payouts.createPayout(payout);
@@ -112,10 +112,10 @@ if (payoutRes.data != null) print('Created payout id=${payoutRes.data!.id}');
 
 ```dart
 PayWidget(
-  instance: FedaFlutter.instance,
-  transactionToCreate: payload,
-  onPaymentSuccess: () => print('Payment success'),
-  onPaymentFailed: () => print('Payment failed'),
+ instance: FedaFlutter.instance,
+ transactionToCreate: payload,
+ onPaymentSuccess: () => print('Payment success'),
+ onPaymentFailed: () => print('Payment failed'),
 )
 ```
 
