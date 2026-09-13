@@ -20,6 +20,7 @@ class PayWidget extends StatefulWidget {
     this.description,
     this.mode,
     this.callbackUrl,
+    this.provider,
   });
 
   final FedaFlutter? instance;
@@ -38,10 +39,19 @@ class PayWidget extends StatefulWidget {
   final String? description;
   final String? mode;
   final String? callbackUrl;
+  final String? provider; // 'pawapay', 'paypal', 'fedapay', 'paydunya', 'feexpay'
 
   static const List<String> _allowedPaymentDomains = [
     'checkout.fedapay.com',
     'fedapay.com',
+    'paydunya.com',
+    'paypal.com',
+    'sandbox.paypal.com',
+    'pawapay.cloud',
+    'pawapay.io',
+    'pawapay.mobi',
+    'feexpay.me',
+    'ashgateway.com',
   ];
 
   static bool _isAllowedDomain(String host) {

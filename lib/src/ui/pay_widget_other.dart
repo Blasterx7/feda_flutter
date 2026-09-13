@@ -18,6 +18,7 @@ class PayWidget extends StatefulWidget {
     this.description,
     this.mode,
     this.callbackUrl,
+    this.provider,
   });
 
   final FedaFlutter? instance;
@@ -36,6 +37,7 @@ class PayWidget extends StatefulWidget {
   final String? description;
   final String? mode;
   final String? callbackUrl;
+  final String? provider; // 'pawapay', 'paypal', 'fedapay', 'paydunya', 'feexpay'
 
   @override
   State<PayWidget> createState() => _PayWidgetState();
